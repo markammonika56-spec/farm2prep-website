@@ -643,6 +643,18 @@ window.open(url,"_blank");
 renderProducts();
 updateCart();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Farm2Prep Supabase connected!");
+  </script>
 </body>
 </html>
