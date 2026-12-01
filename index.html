@@ -656,5 +656,40 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("Farm2Prep Supabase connected!");
   </script>
+  <script>
+const localProducts = products;
+
+async function loadProductsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id,name,category,price_per_kg,is_available,description,sort_order")
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    console.error("Product loading error:", error);
+    return;
+  }
+
+  products = data.map(row => {
+    const local = localProducts.find(
+      p => p.name.toLowerCase() === row.name.toLowerCase()
+    );
+
+    return {
+      ...(local || {}),
+      id: row.id,
+      name: row.name,
+      category: row.category || local?.category || "Daily",
+      desc: row.description || local?.desc || "",
+      price: row.price_per_kg,
+      available: row.is_available
+    };
+  });
+
+  renderProducts();
+}
+
+loadProductsFromSupabase();
+  </script>
 </body>
 </html>
