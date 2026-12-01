@@ -346,6 +346,58 @@ footer{
   <div class="feature"><span>✂️</span><b>Select Cut</b></div>
   <div class="feature"><span>📲</span><b>Confirm</b></div>
  </div>
+  <div class="section-head">
+  <div>
+    <h2>Preparation Services</h2>
+    <p class="muted">Choose how you want your vegetables prepared</p>
+  </div>
+</div>
+
+<div class="service-slider" id="serviceSlider">
+
+  <article class="service-card">
+    <div class="service-icon">🚿</div>
+    <h3>Washed</h3>
+    <p>Cleaned and ready to prep</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🧅</div>
+    <h3>Peeled</h3>
+    <p>Peeling done for your convenience</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🔪</div>
+    <h3>Chopped</h3>
+    <p>Freshly chopped vegetables</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🥒</div>
+    <h3>Sliced</h3>
+    <p>Neatly sliced and ready to cook</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🥕</div>
+    <h3>Diced</h3>
+    <p>Perfectly diced pieces</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🧀</div>
+    <h3>Grated</h3>
+    <p>Freshly grated vegetables</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🥦</div>
+    <h3>Small Florets</h3>
+    <p>Clean and separated florets</p>
+  </article>
+
+</div>
 </section>
 
 <section class="page" id="products">
@@ -663,8 +715,70 @@ Please confirm availability and final prices.`;
  window.open("https://wa.me/"+BUSINESS_WHATSAPP+
   "?text="+encodeURIComponent(message),"_blank");
 });
+  const serviceSlider = document.getElementById("serviceSlider");
+
+if (serviceSlider) {
+  setInterval(() => {
+    const maxScroll =
+      serviceSlider.scrollWidth - serviceSlider.clientWidth;
+
+    if (maxScroll <= 0) return;
+
+    const nextPosition = serviceSlider.scrollLeft + 165;
+
+    serviceSlider.scrollTo({
+      left: nextPosition >= maxScroll ? 0 : nextPosition,
+      behavior: "smooth"
+    });
+  }, 2500);
+}
 
 loadProducts();
+ .service-slider {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 5px 2px 15px;
+  scrollbar-width: none;
+}
+
+.service-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.service-card {
+  flex: 0 0 145px;
+  scroll-snap-align: start;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 0 5px 18px #173f3210;
+}
+
+.service-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #f0f4eb;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  margin: 0 auto 10px;
+}
+
+.service-card h3 {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.service-card p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+} 
 </script>
 </body>
 </html>
