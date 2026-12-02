@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Farm2Prep | Fresh. Clean. Ready to Cook.</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
@@ -24,14 +25,14 @@ body{
   background:var(--cream);
   color:var(--text);
   font-family:'DM Sans',sans-serif;
-  padding-bottom:90px;
+  padding-bottom:85px;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{
   background:var(--green);
   color:white;
-  padding:18px 20px;
+  padding:16px 18px;
   position:sticky;
   top:0;
   z-index:10;
@@ -64,20 +65,19 @@ header{
   color:white;
   border-radius:22px;
   padding:35px 24px;
-  overflow:hidden;
   min-height:300px;
   display:flex;
   flex-direction:column;
   justify-content:center;
   position:relative;
+  overflow:hidden;
 }
 .hero:after{
   content:"🥬";
   position:absolute;
   right:12px;
   bottom:15px;
-  font-size:105px;
-  opacity:.85;
+  font-size:100px;
 }
 .eyebrow{
   color:var(--gold);
@@ -94,7 +94,6 @@ header{
 }
 .hero p{color:#e0eae2;max-width:360px;line-height:1.7;font-size:14px}
 .btn{
-  display:inline-block;
   border:0;
   border-radius:30px;
   background:var(--gold);
@@ -125,11 +124,58 @@ header{
   background:white;
   border:1px solid var(--line);
   border-radius:15px;
-  padding:17px 10px;
+  padding:17px 8px;
   text-align:center;
 }
 .feature b{display:block;font-size:13px;margin-top:8px}
 .feature span{font-size:23px}
+.panel{
+  background:white;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  margin-top:15px;
+}
+.panel h2,.panel h3{font-family:'Playfair Display',serif;margin-bottom:12px}
+.service-slider{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:5px 2px 15px;
+  scrollbar-width:none;
+}
+.service-slider::-webkit-scrollbar{display:none}
+.service-card{
+  flex:0 0 145px;
+  scroll-snap-align:start;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 12px;
+  text-align:center;
+  box-shadow:0 5px 18px #173f3210;
+}
+.service-icon{
+  width:58px;height:58px;
+  border-radius:50%;
+  background:#f0f4eb;
+  display:grid;
+  place-items:center;
+  font-size:29px;
+  margin:0 auto 10px;
+}
+.service-card h3{font-size:13px;margin-bottom:5px}
+.service-card p{font-size:11px;color:var(--muted);line-height:1.5}
+.search{
+  width:100%;
+  padding:14px 17px;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:13px;
+  outline:none;
+  margin:12px 0;
+}
 .categories{
   display:flex;
   gap:9px;
@@ -145,15 +191,6 @@ header{
   color:var(--text);
 }
 .chip.selected{background:var(--green);color:white}
-.search{
-  width:100%;
-  padding:14px 17px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:13px;
-  outline:none;
-  margin:12px 0;
-}
 .product-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -163,22 +200,30 @@ header{
   background:white;
   border:1px solid var(--line);
   border-radius:17px;
-  padding:14px;
+  padding:13px;
   min-width:0;
 }
 .product-emoji{
-  height:105px;
+  height:95px;
   border-radius:12px;
   background:#f0f4eb;
   display:grid;
   place-items:center;
-  font-size:53px;
+  font-size:48px;
   margin-bottom:12px;
 }
 .product h3{font-size:15px;margin-bottom:5px}
 .product .price{font-weight:800;color:var(--green);margin:8px 0}
 .stock{font-size:11px;color:var(--green2)}
 .stock.off{color:#ad6848}
+.product select{
+  width:100%;
+  padding:9px;
+  margin-top:9px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+}
 .small-btn{
   border:0;
   border-radius:9px;
@@ -186,24 +231,17 @@ header{
   color:white;
   padding:11px 9px;
   width:100%;
-  margin-top:12px;
+  margin-top:10px;
   font-weight:700;
 }
 .empty{
-  padding:35px 15px;
+  padding:30px 15px;
   text-align:center;
   background:white;
   border-radius:15px;
   color:var(--muted);
+  grid-column:1/-1;
 }
-.panel{
-  background:white;
-  padding:20px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  margin-top:15px;
-}
-.panel h2,.panel h3{font-family:'Playfair Display',serif;margin-bottom:12px}
 .form-group{margin:14px 0}
 .form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 .form-group input,.form-group textarea,.form-group select{
@@ -240,12 +278,8 @@ header{
   border-radius:8px;
   padding:5px 10px;
 }
-.price-line{
-  display:flex;
-  justify-content:space-between;
-  margin:12px 0;
-}
-.big-price{font-size:22px;font-weight:800;color:var(--green)}
+.price-line{display:flex;justify-content:space-between;margin:12px 0}
+.big-price{font-size:19px;font-weight:800;color:var(--green)}
 .about-banner{
   background:var(--green);
   color:white;
@@ -263,9 +297,7 @@ header{
 .info-card b{display:block;margin-bottom:7px}
 .bottom-nav{
   position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
+  bottom:0;left:0;right:0;
   background:white;
   border-top:1px solid var(--line);
   display:flex;
@@ -282,21 +314,16 @@ header{
   flex-direction:column;
   align-items:center;
   gap:4px;
-  min-width:48px;
+  min-width:45px;
 }
 .nav-btn span{font-size:21px}
 .nav-btn.active{color:var(--green);font-weight:800}
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 @media(min-width:700px){
- .page{padding:35px 25px}
- .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .hero{padding:55px;min-height:350px}
- .hero h1{font-size:52px}
+  .page{padding:35px 25px}
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero{padding:55px;min-height:350px}
+  .hero h1{font-size:52px}
 }
 </style>
 </head>
@@ -304,198 +331,146 @@ footer{
 <body>
 
 <header>
- <div class="topbar">
-  <div>
-   <div class="logo">🌱 Farm2<span>Prep</span></div>
-   <div class="tagline">FRESH • CLEAN • READY TO COOK</div>
+  <div class="topbar">
+    <div>
+      <div class="logo">🌱 Farm2<span>Prep</span></div>
+      <div class="tagline">FRESH • CLEAN • READY TO COOK</div>
+    </div>
+    <button class="cart-top" onclick="showPage('cart')">
+      🛒 <b id="cartCount">0</b>
+    </button>
   </div>
-  <button class="cart-top" onclick="showPage('cart')">🛒 <b id="cartCount">0</b></button>
- </div>
 </header>
 
 <main>
 
 <section class="page active" id="home">
- <div class="hero">
-  <div class="eyebrow">FRESHNESS MADE SIMPLE</div>
-  <h1>Fresh vegetables.<br>Less preparation.</h1>
-  <p>Fresh, clean and ready-to-cook vegetable preparation for your everyday kitchen.</p>
-  <button class="btn" onclick="showPage('products')">Explore Products →</button>
- </div>
-
- <div class="section-head">
-  <h2>Why Farm2Prep?</h2>
- </div>
- <div class="features">
-  <div class="feature"><span>🥬</span><b>Fresh Produce</b></div>
-  <div class="feature"><span>🧼</span><b>Clean Preparation</b></div>
-  <div class="feature"><span>⏱️</span><b>Save Your Time</b></div>
- </div>
-
- <div class="section-head">
-  <h2>Our Promise</h2>
- </div>
- <div class="panel">
-  <p class="muted">From whole vegetables to peeled and cut options, Farm2Prep aims to make everyday cooking simpler. Choose your preparation style and send us your order enquiry.</p>
-  <button class="wide-btn" onclick="showPage('products')">View All Vegetables</button>
- </div>
-
- <div class="section-head"><h2>How It Works</h2></div>
- <div class="features">
-  <div class="feature"><span>🛍️</span><b>Choose</b></div>
-  <div class="feature"><span>✂️</span><b>Select Cut</b></div>
-  <div class="feature"><span>📲</span><b>Confirm</b></div>
- </div>
-  <div class="section-head">
-  <div>
-    <h2>Preparation Services</h2>
-    <p class="muted">Choose how you want your vegetables prepared</p>
+  <div class="hero">
+    <div class="eyebrow">FRESHNESS MADE SIMPLE</div>
+    <h1>Fresh vegetables.<br>Less preparation.</h1>
+    <p>Fresh, clean and ready-to-cook vegetable preparation for your everyday kitchen.</p>
+    <button class="btn" onclick="showPage('products')">Explore Products →</button>
   </div>
-</div>
 
-<div class="service-slider" id="serviceSlider">
+  <div class="section-head"><h2>Why Farm2Prep?</h2></div>
+  <div class="features">
+    <div class="feature"><span>🥬</span><b>Fresh Produce</b></div>
+    <div class="feature"><span>🧼</span><b>Clean Preparation</b></div>
+    <div class="feature"><span>⏱️</span><b>Save Your Time</b></div>
+  </div>
 
-  <article class="service-card">
-    <div class="service-icon">🚿</div>
-    <h3>Washed</h3>
-    <p>Cleaned and ready to prep</p>
-  </article>
+  <div class="section-head"><h2>Our Promise</h2></div>
+  <div class="panel">
+    <p class="muted">From whole vegetables to peeled and cut options, Farm2Prep aims to make everyday cooking simpler. Choose your preparation style and send us your order enquiry.</p>
+    <button class="wide-btn" onclick="showPage('products')">View All Vegetables</button>
+  </div>
 
-  <article class="service-card">
-    <div class="service-icon">🧅</div>
-    <h3>Peeled</h3>
-    <p>Peeling done for your convenience</p>
-  </article>
+  <div class="section-head"><h2>How It Works</h2></div>
+  <div class="features">
+    <div class="feature"><span>🛍️</span><b>Choose</b></div>
+    <div class="feature"><span>✂️</span><b>Select Cut</b></div>
+    <div class="feature"><span>📲</span><b>Confirm</b></div>
+  </div>
 
-  <article class="service-card">
-    <div class="service-icon">🔪</div>
-    <h3>Chopped</h3>
-    <p>Freshly chopped vegetables</p>
-  </article>
+  <div class="section-head">
+    <div>
+      <h2>Preparation Services</h2>
+      <p class="muted">Choose how you want your vegetables prepared</p>
+    </div>
+  </div>
 
-  <article class="service-card">
-    <div class="service-icon">🥒</div>
-    <h3>Sliced</h3>
-    <p>Neatly sliced and ready to cook</p>
-  </article>
-
-  <article class="service-card">
-    <div class="service-icon">🥕</div>
-    <h3>Diced</h3>
-    <p>Perfectly diced pieces</p>
-  </article>
-
-  <article class="service-card">
-    <div class="service-icon">🧀</div>
-    <h3>Grated</h3>
-    <p>Freshly grated vegetables</p>
-  </article>
-
-  <article class="service-card">
-    <div class="service-icon">🥦</div>
-    <h3>Small Florets</h3>
-    <p>Clean and separated florets</p>
-  </article>
-
-</div>
+  <div class="service-slider" id="serviceSlider">
+    <article class="service-card"><div class="service-icon">🚿</div><h3>Washed</h3><p>Cleaned and ready to prep</p></article>
+    <article class="service-card"><div class="service-icon">🧅</div><h3>Peeled</h3><p>Peeling done for convenience</p></article>
+    <article class="service-card"><div class="service-icon">🔪</div><h3>Chopped</h3><p>Freshly chopped vegetables</p></article>
+    <article class="service-card"><div class="service-icon">🥒</div><h3>Sliced</h3><p>Neatly sliced and ready to cook</p></article>
+    <article class="service-card"><div class="service-icon">🥕</div><h3>Diced</h3><p>Perfectly diced pieces</p></article>
+    <article class="service-card"><div class="service-icon">🧀</div><h3>Grated</h3><p>Freshly grated vegetables</p></article>
+    <article class="service-card"><div class="service-icon">🥦</div><h3>Small Florets</h3><p>Clean and separated florets</p></article>
+  </div>
 </section>
 
 <section class="page" id="products">
- <div class="section-head">
-  <div><h2>Our Vegetables</h2><p class="muted">Choose fresh produce for your kitchen</p></div>
- </div>
- <input class="search" id="searchBox" placeholder="🔍 Search vegetables..." oninput="renderProducts()">
- <div class="categories" id="categories"></div>
- <div class="product-grid" id="productGrid">
-  <div class="empty">Loading vegetables...</div>
- </div>
+  <div class="section-head">
+    <div><h2>Our Vegetables</h2><p class="muted">Choose fresh produce for your kitchen</p></div>
+  </div>
+  <input class="search" id="searchBox" placeholder="🔍 Search vegetables..." oninput="renderProducts()">
+  <div class="categories" id="categories"></div>
+  <div class="product-grid" id="productGrid">
+    <div class="empty">Loading vegetables...</div>
+  </div>
 </section>
 
 <section class="page" id="cart">
- <div class="section-head"><h2>Your Cart</h2></div>
- <div class="panel">
-  <div id="cartItems"><div class="empty">Your cart is empty.</div></div>
-  <div id="cartTotal"></div>
-  <button class="wide-btn" onclick="showPage('orders')">Continue to Order Enquiry</button>
- </div>
+  <div class="section-head"><h2>Your Cart</h2></div>
+  <div class="panel">
+    <div id="cartItems"><div class="empty">Your cart is empty.</div></div>
+    <div id="cartTotal"></div>
+    <button class="wide-btn" onclick="showPage('orders')">Continue to Order Enquiry</button>
+  </div>
 </section>
 
 <section class="page" id="orders">
- <div class="section-head"><h2>Order Enquiry</h2></div>
- <div class="panel">
-  <p class="muted">Share your details and order preferences. We will confirm availability and final prices with you.</p>
-  <form id="orderForm">
-   <div class="form-group">
-    <label>Your Name</label>
-    <input id="customerName" required placeholder="Enter your name">
-   </div>
-   <div class="form-group">
-    <label>Phone Number</label>
-    <input id="customerPhone" type="tel" required placeholder="Your phone number">
-   </div>
-   <div class="form-group">
-    <label>Delivery Address</label>
-    <textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
-   </div>
-   <div class="form-group">
-    <label>Order Type</label>
-    <select id="orderType">
-     <option>Regular Home Order</option>
-     <option>Bulk Order</option>
-     <option>Custom Combo</option>
-    </select>
-   </div>
-   <div class="form-group">
-    <label>Payment Preference</label>
-    <select id="paymentMethod">
-     <option>UPI - after confirmation</option>
-     <option>Cash on Delivery - subject to confirmation</option>
-    </select>
-   </div>
-   <div class="form-group">
-    <label>Special Instructions</label>
-    <textarea id="notes" placeholder="Any special requests?"></textarea>
-   </div>
-   <button class="wide-btn" type="submit">Send Enquiry on WhatsApp</button>
-  </form>
- </div>
+  <div class="section-head"><h2>Order Enquiry</h2></div>
+  <div class="panel">
+    <p class="muted">Share your details and order preferences. We will confirm availability and final prices with you.</p>
+    <form id="orderForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input id="customerName" required placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input id="customerPhone" type="tel" required placeholder="Your phone number">
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="customerAddress" required placeholder="Enter your delivery address"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Order Type</label>
+        <select id="orderType">
+          <option>Regular Home Order</option>
+          <option>Bulk Order</option>
+          <option>Custom Combo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Payment Preference</label>
+        <select id="paymentMethod">
+          <option>UPI - after confirmation</option>
+          <option>Cash on Delivery - subject to confirmation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Instructions</label>
+        <textarea id="notes" placeholder="Any special requests?"></textarea>
+      </div>
+      <button class="wide-btn" type="submit">Send Enquiry on WhatsApp</button>
+    </form>
+  </div>
 </section>
 
 <section class="page" id="about">
- <div class="about-banner">
-  <div class="eyebrow">OUR STORY</div>
-  <h1>Freshness for everyday life.</h1>
-  <p>Farm2Prep is a fresh-cut vegetable supply concept based in Bhilai, Chhattisgarh.</p>
- </div>
- <div class="info-card">
-  <b>🌱 Our Purpose</b>
-  <p class="muted">To make vegetable preparation more convenient for homes, working professionals and food businesses.</p>
- </div>
- <div class="info-card">
-  <b>🥕 What We Offer</b>
-  <p class="muted">Whole, peeled, washed and cut vegetable options, subject to availability.</p>
- </div>
- <div class="info-card">
-  <b>📍 Location</b>
-  <p class="muted">Bhilai, Chhattisgarh, India</p>
- </div>
+  <div class="about-banner">
+    <div class="eyebrow">OUR STORY</div>
+    <h1>Freshness for everyday life.</h1>
+    <p>Farm2Prep is a fresh-cut vegetable supply concept based in Bhilai, Chhattisgarh.</p>
+  </div>
+  <div class="info-card"><b>🌱 Our Purpose</b><p class="muted">To make vegetable preparation more convenient for homes, working professionals and food businesses.</p></div>
+  <div class="info-card"><b>🥕 What We Offer</b><p class="muted">Whole, peeled, washed and cut vegetable options, subject to availability.</p></div>
+  <div class="info-card"><b>📍 Location</b><p class="muted">Bhilai, Chhattisgarh, India</p></div>
 </section>
 
 <section class="page" id="contact">
- <div class="section-head"><h2>Get in Touch</h2></div>
- <div class="panel">
-  <h3>Let's talk fresh!</h3>
-  <p class="muted">For product availability, bulk orders and custom requirements, send us an enquiry.</p>
-  <button class="wide-btn" onclick="contactWhatsApp()">Contact on WhatsApp</button>
- </div>
- <div class="info-card">
-  <b>📍 Location</b>
-  <p class="muted">Bhilai, Chhattisgarh, India</p>
- </div>
- <div class="info-card">
-  <b>🥬 Farm2Prep</b>
-  <p class="muted">Fresh • Clean • Ready to Cook</p>
- </div>
+  <div class="section-head"><h2>Get in Touch</h2></div>
+  <div class="panel">
+    <h3>Let's talk fresh!</h3>
+    <p class="muted">For product availability, bulk orders and custom requirements, send us an enquiry.</p>
+    <button class="wide-btn" onclick="contactWhatsApp()">Contact on WhatsApp</button>
+  </div>
+  <div class="info-card"><b>📍 Location</b><p class="muted">Bhilai, Chhattisgarh, India</p></div>
+  <div class="info-card"><b>🥬 Farm2Prep</b><p class="muted">Fresh • Clean • Ready to Cook</p></div>
 </section>
 
 </main>
@@ -503,201 +478,281 @@ footer{
 <footer>🌱 Farm2Prep · Bhilai, Chhattisgarh</footer>
 
 <nav class="bottom-nav">
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
- <button class="nav-btn" data-page="products" onclick="showPage('products')"><span>🥬</span>Products</button>
- <button class="nav-btn" data-page="cart" onclick="showPage('cart')"><span>🛒</span>Cart</button>
- <button class="nav-btn" data-page="orders" onclick="showPage('orders')"><span>📦</span>Orders</button>
- <button class="nav-btn" data-page="about" onclick="showPage('about')"><span>ⓘ</span>About</button>
- <button class="nav-btn" data-page="contact" onclick="showPage('contact')"><span>☎</span>Contact</button>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-page="products" onclick="showPage('products')"><span>🥬</span>Products</button>
+  <button class="nav-btn" data-page="cart" onclick="showPage('cart')"><span>🛒</span>Cart</button>
+  <button class="nav-btn" data-page="orders" onclick="showPage('orders')"><span>📦</span>Orders</button>
+  <button class="nav-btn" data-page="about" onclick="showPage('about')"><span>ⓘ</span>About</button>
+  <button class="nav-btn" data-page="contact" onclick="showPage('contact')"><span>☎</span>Contact</button>
 </nav>
 
 <script>
-// SET YOUR OWN DETAILS HERE
-const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co/rest/v1/";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32";
-const BUSINESS_WHATSAPP = "+917805031994";
+// Add your Supabase project URL and publishable key here.
+// Use the project root URL. Do not add /rest/v1/.
+// Never put a service-role or secret key in this file.
+
+const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+// Use a business WhatsApp number managed with an adult's help.
+// Format: country code + 10 digit number, without + or spaces.
+const BUSINESS_WHATSAPP = "91XXXXXXXXXX";
 
 let db = null;
-if(SUPABASE_URL.startsWith("https://") &&
-   SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")){
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-}
-
-const emojiMap = {
- onion:"🧅",potato:"🥔",tomato:"🍅",carrot:"🥕",
- cabbage:"🥬",cauliflower:"🥦",broccoli:"🥦",
- capsicum:"🫑",cucumber:"🥒",spinach:"🥬",
- beetroot:"🫜",radish:"🥕",pumpkin:"🎃",
- peas:"🫛",corn:"🌽",garlic:"🧄",ginger:"🫚",
- lemon:"🍋",brinjal:"🍆",okra:"🥬"
-};
-
 let products = [];
 let cart = [];
 let activeCategory = "All";
 
+const emojiMap = {
+  onion:"🧅", potato:"🥔", tomato:"🍅", carrot:"🥕",
+  cabbage:"🥬", cauliflower:"🥦", broccoli:"🥦",
+  capsicum:"🫑", cucumber:"🥒", spinach:"🥬",
+  beetroot:"🫜", radish:"🥕", pumpkin:"🎃",
+  peas:"🫛", corn:"🌽", garlic:"🧄", ginger:"🫚",
+  lemon:"🍋", brinjal:"🍆", okra:"🥬",
+  drumstick:"🌿", "pointed gourd (parwal)":"🥒",
+  "round gourd (tinda)":"🥒"
+};
+
+const cutOptions = [
+  "Whole","Peeled","Chopped","Sliced","Diced","Grated","Small Florets"
+];
+
 function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===page);
- });
- window.scrollTo({top:0,behavior:"smooth"});
- if(page==="cart") renderCart();
+  const target = document.getElementById(page);
+  if(!target) return;
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(page==="cart") renderCart();
 }
 
 function money(value){
- return value===null || value===undefined
-  ? "Price on request"
-  : "₹"+Number(value).toFixed(2)+"/kg";
+  if(value===null || value===undefined || value==="") return "Price on request";
+  return "₹"+Number(value).toFixed(2)+"/kg";
 }
 
 function renderCategories(){
- const cats=["All",...new Set(products.map(p=>p.category).filter(Boolean))];
- document.getElementById("categories").innerHTML=cats.map(c=>
-  `<button class="chip ${activeCategory===c?'selected':''}"
-   onclick="setCategory('${String(c).replace(/'/g,"\\'")}')">${c}</button>`
- ).join("");
+  const box=document.getElementById("categories");
+  const cats=["All",...new Set(products.map(p=>p.category).filter(Boolean))];
+
+  box.innerHTML=cats.map(c=>`
+    <button class="chip ${activeCategory===c?'selected':''}"
+      onclick="setCategory(${JSON.stringify(c)})">${c}</button>
+  `).join("");
 }
 
-function setCategory(c){
- activeCategory=c;
- renderProducts();
+function setCategory(category){
+  activeCategory=category;
+  renderProducts();
 }
 
 function renderProducts(){
- renderCategories();
- const query=document.getElementById("searchBox").value.toLowerCase();
- const list=products.filter(p=>
-  (activeCategory==="All"||p.category===activeCategory)&&
-  p.name.toLowerCase().includes(query)
- );
- const grid=document.getElementById("productGrid");
- if(!list.length){
-  grid.innerHTML='<div class="empty">No vegetables found.</div>';
-  return;
- }
- grid.innerHTML=list.map(p=>`
-  <article class="product">
-   <div class="product-emoji">${p.emoji||"🥬"}</div>
-   <h3>${p.name}</h3>
-   <p class="muted">${p.description||p.category||"Fresh vegetable"}</p>
-   <div class="price">${money(p.price)}</div>
-   <div class="stock ${p.available?'':'off'}">
-    ${p.available?'Available':'Currently unavailable - enquiry welcome'}
-   </div>
-   <button class="small-btn" onclick="addToCart('${p.id}')">
-    Add to Enquiry +
-   </button>
-  </article>
- `).join("");
+  const grid=document.getElementById("productGrid");
+  const searchBox=document.getElementById("searchBox");
+  if(!grid || !searchBox) return;
+
+  renderCategories();
+
+  const query=searchBox.value.trim().toLowerCase();
+  const filtered=products.filter(p=>
+    (activeCategory==="All" || p.category===activeCategory) &&
+    p.name.toLowerCase().includes(query)
+  );
+
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty">No vegetables found.</div>';
+    return;
+  }
+
+  grid.innerHTML=filtered.map(p=>`
+    <article class="product">
+      <div class="product-emoji">${p.emoji}</div>
+      <h3>${p.name}</h3>
+      <p class="muted">${p.description || "Fresh vegetable"}</p>
+      <div class="price">${money(p.price)}</div>
+      <div class="stock ${p.available?'':'off'}">
+        ${p.available?'Available':'Currently unavailable - enquiry welcome'}
+      </div>
+      <select id="cut-${p.id}" aria-label="Choose preparation for ${p.name}">
+        ${cutOptions.map(c=>`<option value="${c}">${c}</option>`).join("")}
+      </select>
+      <button class="small-btn" onclick="addToCart(${JSON.stringify(String(p.id))})">
+        Add to Enquiry +
+      </button>
+    </article>
+  `).join("");
 }
 
 async function loadProducts(){
- if(!db){
-  document.getElementById("productGrid").innerHTML=
-   '<div class="empty">Add your Supabase URL and publishable key to load products.</div>';
-  return;
- }
- const {data,error}=await db.from("products")
-  .select("id,name,category,price_per_kg,peeling_charge_per_kg,cutting_charges,is_available,description,sort_order")
-  .order("sort_order",{ascending:true});
- if(error){
-  console.error(error);
-  document.getElementById("productGrid").innerHTML=
-   '<div class="empty">Products could not load. Please check the database connection.</div>';
-  return;
- }
- products=data.map(p=>({
-  ...p,
-  emoji:emojiMap[p.name.toLowerCase()]||"🥬",
-  price:p.price_per_kg,
-  available:p.is_available
- }));
- renderProducts();
+  const grid=document.getElementById("productGrid");
+
+  if(!window.supabase){
+    grid.innerHTML='<div class="empty">Supabase library did not load. Refresh the page and try again.</div>';
+    return;
+  }
+
+  if(!SUPABASE_URL.startsWith("https://") ||
+     SUPABASE_URL.includes("YOUR_PROJECT_ID") ||
+     !SUPABASE_PUBLISHABLE_KEY ||
+     SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE")){
+    grid.innerHTML='<div class="empty">Supabase setup is incomplete. Add your project URL and publishable key in the code.</div>';
+    return;
+  }
+
+  try{
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+    const {data,error}=await db.from("products")
+      .select("id,name,category,price_per_kg,is_available,description,sort_order")
+      .order("sort_order",{ascending:true});
+
+    if(error) throw error;
+
+    products=(data || []).map(p=>({
+      ...p,
+      name:p.name || "Unnamed vegetable",
+      category:p.category || "Vegetables",
+      description:p.description || "Fresh vegetable",
+      emoji:emojiMap[(p.name || "").toLowerCase()] || "🥬",
+      price:p.price_per_kg,
+      available:p.is_available === true
+    }));
+
+    if(!products.length){
+      grid.innerHTML='<div class="empty">No vegetables are listed yet.</div>';
+      return;
+    }
+
+    activeCategory="All";
+    renderProducts();
+
+  }catch(error){
+    console.error("Farm2Prep product loading error:",error);
+    grid.innerHTML='<div class="empty">Products could not load. Please check your Supabase URL, publishable key and products table access.</div>';
+  }
 }
 
 function addToCart(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- const found=cart.find(x=>String(x.id)===String(id));
- if(found)found.qty++;
- else cart.push({...p,qty:1});
- updateCartCount();
- alert(p.name+" added to your enquiry cart!");
+  const product=products.find(p=>String(p.id)===String(id));
+  if(!product) return;
+
+  const cutSelect=document.getElementById("cut-"+id);
+  const selectedCut=cutSelect ? cutSelect.value : "Whole";
+
+  const existing=cart.find(p=>
+    String(p.id)===String(id) && p.cut===selectedCut
+  );
+
+  if(existing){
+    existing.qty++;
+  }else{
+    cart.push({...product,qty:1,cut:selectedCut});
+  }
+
+  updateCartCount();
+  alert(product.name+" added to your enquiry cart!");
 }
 
 function updateCartCount(){
- document.getElementById("cartCount").textContent=
-  cart.reduce((s,p)=>s+p.qty,0);
+  document.getElementById("cartCount").textContent=
+    cart.reduce((sum,p)=>sum+p.qty,0);
 }
 
 function renderCart(){
- const box=document.getElementById("cartItems");
- const totalBox=document.getElementById("cartTotal");
- if(!cart.length){
-  box.innerHTML='<div class="empty">Your cart is empty. Explore our vegetables!</div>';
-  totalBox.innerHTML="";
-  return;
- }
- box.innerHTML=cart.map(p=>`
-  <div class="cart-row">
-   <div><b>${p.emoji} ${p.name}</b><div class="muted">${money(p.price)}</div></div>
-   <div class="qty">
-    <button onclick="changeQty('${p.id}',-1)">−</button>
-    <b>${p.qty}</b>
-    <button onclick="changeQty('${p.id}',1)">+</button>
-   </div>
-  </div>
- `).join("");
- const priced=cart.every(p=>p.price!==null&&p.price!==undefined);
- const total=cart.reduce((s,p)=>s+(Number(p.price)||0)*p.qty,0);
- totalBox.innerHTML=`
-  <div class="price-line"><b>Estimated product total</b>
-  <b class="big-price">${priced?'₹'+total.toFixed(2):'Price confirmation pending'}</b></div>
-  <p class="muted">Cutting, peeling and delivery charges will be confirmed separately.</p>
- `;
+  const box=document.getElementById("cartItems");
+  const totalBox=document.getElementById("cartTotal");
+
+  if(!cart.length){
+    box.innerHTML='<div class="empty">Your cart is empty. Explore our vegetables!</div>';
+    totalBox.innerHTML="";
+    return;
+  }
+
+  box.innerHTML=cart.map(p=>`
+    <div class="cart-row">
+      <div>
+        <b>${p.emoji} ${p.name}</b>
+        <div class="muted">${p.cut} · ${money(p.price)}</div>
+      </div>
+      <div class="qty">
+        <button onclick="changeQty(${JSON.stringify(String(p.id))},${JSON.stringify(p.cut)},-1)">−</button>
+        <b>${p.qty}</b>
+        <button onclick="changeQty(${JSON.stringify(String(p.id))},${JSON.stringify(p.cut)},1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  const allPriced=cart.every(p=>p.price!==null && p.price!==undefined && p.price!=="");
+  const total=cart.reduce((sum,p)=>sum+(Number(p.price)||0)*p.qty,0);
+
+  totalBox.innerHTML=`
+    <div class="price-line">
+      <b>Estimated product total</b>
+      <b class="big-price">${allPriced?'₹'+total.toFixed(2):'Price confirmation pending'}</b>
+    </div>
+    <p class="muted">Cutting, peeling and delivery charges will be confirmed separately.</p>
+  `;
 }
 
-function changeQty(id,change){
- const item=cart.find(p=>String(p.id)===String(id));
- if(!item)return;
- item.qty+=change;
- if(item.qty<=0)cart=cart.filter(p=>String(p.id)!==String(id));
- updateCartCount();
- renderCart();
+function changeQty(id,cut,change){
+  const item=cart.find(p=>String(p.id)===String(id) && p.cut===cut);
+  if(!item) return;
+
+  item.qty+=change;
+  if(item.qty<=0){
+    cart=cart.filter(p=>!(String(p.id)===String(id) && p.cut===cut));
+  }
+
+  updateCartCount();
+  renderCart();
 }
 
 function validWhatsApp(){
- return /^91[0-9]{10}$/.test(BUSINESS_WHATSAPP);
+  return /^91[0-9]{10}$/.test(BUSINESS_WHATSAPP);
+}
+
+function openWhatsApp(message){
+  if(!validWhatsApp()){
+    alert("Business WhatsApp number setup is incomplete. Please update the number in the code.");
+    return;
+  }
+
+  const url="https://wa.me/"+BUSINESS_WHATSAPP+"?text="+encodeURIComponent(message);
+  window.open(url,"_blank");
 }
 
 function contactWhatsApp(){
- if(!validWhatsApp()){
-  alert("WhatsApp number setup is pending.");
-  return;
- }
- window.open("https://wa.me/"+BUSINESS_WHATSAPP+
-  "?text="+encodeURIComponent("Hello Farm2Prep! I would like to enquire about your vegetables."),"_blank");
+  openWhatsApp("Hello Farm2Prep! I would like to enquire about your vegetables.");
 }
 
 document.getElementById("orderForm").addEventListener("submit",function(e){
- e.preventDefault();
- if(!cart.length){
-  alert("Please add vegetables to your cart first.");
-  showPage("products");
-  return;
- }
- if(!validWhatsApp()){
-  alert("Please add your WhatsApp business number in the website code first.");
-  return;
- }
- const items=cart.map(p=>p.name+" x "+p.qty).join("\n");
- const message=
- `Hello Farm2Prep!
+  e.preventDefault();
+
+  if(!cart.length){
+    alert("Please add vegetables to your cart first.");
+    showPage("products");
+    return;
+  }
+
+  if(!validWhatsApp()){
+    alert("Business WhatsApp number setup is incomplete.");
+    return;
+  }
+
+  const items=cart.map(p=>
+    p.name+" - "+p.cut+" x "+p.qty
+  ).join("\n");
+
+  const message=
+`Hello Farm2Prep!
 
 Name: ${document.getElementById("customerName").value}
 Phone: ${document.getElementById("customerPhone").value}
@@ -712,73 +767,27 @@ ${items}
 Special Instructions: ${document.getElementById("notes").value}
 
 Please confirm availability and final prices.`;
- window.open("https://wa.me/"+BUSINESS_WHATSAPP+
-  "?text="+encodeURIComponent(message),"_blank");
+
+  openWhatsApp(message);
 });
-  const serviceSlider = document.getElementById("serviceSlider");
 
-if (serviceSlider) {
-  setInterval(() => {
-    const maxScroll =
-      serviceSlider.scrollWidth - serviceSlider.clientWidth;
+const serviceSlider=document.getElementById("serviceSlider");
 
-    if (maxScroll <= 0) return;
+if(serviceSlider){
+  setInterval(()=>{
+    const maxScroll=serviceSlider.scrollWidth-serviceSlider.clientWidth;
+    if(maxScroll<=0) return;
 
-    const nextPosition = serviceSlider.scrollLeft + 165;
-
+    const next=serviceSlider.scrollLeft+165;
     serviceSlider.scrollTo({
-      left: nextPosition >= maxScroll ? 0 : nextPosition,
-      behavior: "smooth"
+      left:next>=maxScroll?0:next,
+      behavior:"smooth"
     });
-  }, 2500);
+  },2500);
 }
 
 loadProducts();
- .service-slider {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 5px 2px 15px;
-  scrollbar-width: none;
-}
-
-.service-slider::-webkit-scrollbar {
-  display: none;
-}
-
-.service-card {
-  flex: 0 0 145px;
-  scroll-snap-align: start;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px 12px;
-  text-align: center;
-  box-shadow: 0 5px 18px #173f3210;
-}
-
-.service-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #f0f4eb;
-  display: grid;
-  place-items: center;
-  font-size: 29px;
-  margin: 0 auto 10px;
-}
-
-.service-card h3 {
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.service-card p {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.5;
-} 
 </script>
+
 </body>
 </html>
