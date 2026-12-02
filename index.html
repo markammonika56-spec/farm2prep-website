@@ -496,7 +496,7 @@ const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
 // Use a business WhatsApp number managed with an adult's help.
 // Format: country code + 10 digit number, without + or spaces.
-const BUSINESS_WHATSAPP = "91XXXXXXXXXX";
+const BUSINESS_WHATSAPP = "+917805031994";
 
 let db = null;
 let products = [];
@@ -600,9 +600,9 @@ async function loadProducts(){
   }
 
   if(!SUPABASE_URL.startsWith("https://") ||
-     SUPABASE_URL.includes("YOUR_PROJECT_ID") ||
+     SUPABASE_URL.includes("https://ddytyxhfnrolcodusdmz.supabase.co") ||
      !SUPABASE_PUBLISHABLE_KEY ||
-     SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE")){
+     SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32")){
     grid.innerHTML='<div class="empty">Supabase setup is incomplete. Add your project URL and publishable key in the code.</div>';
     return;
   }
