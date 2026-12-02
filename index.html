@@ -276,7 +276,7 @@ const BUSINESS_WHATSAPP = "919XXXXXXXXX";
 
 // Vegetable prices per kg.
 // Replace null with actual price numbers.
-const products = [
+let products = [
 {id:1,name:"Onion",emoji:"🧅",category:"Daily",desc:"Fresh onions",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Sliced","Diced"]},
 {id:2,name:"Potato",emoji:"🥔",category:"Daily",desc:"Fresh potatoes",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Sliced","Diced","Grated"]},
 {id:3,name:"Tomato",emoji:"🍅",category:"Daily",desc:"Fresh tomatoes",price:null,available:true,peel:false,cuts:["Whole","Chopped","Sliced","Diced"]},
@@ -646,7 +646,7 @@ updateCart();
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32";
 
 const supabaseClient = window.supabase.createClient(
@@ -671,18 +671,45 @@ async function loadProductsFromSupabase() {
   }
 
   products = data.map(row => {
+    const localProducts = products.slice();
+
+async function loadProductsFromSupabase() {
+  const list = document.getElementById("product-list");
+  list.innerHTML = '<div class="empty">Loading vegetables...</div>';
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id,name,category,price_per_kg,is_available,description,sort_order")
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    console.error("Product loading error:", error);
+    list.innerHTML = '<div class="empty">Could not load vegetables. Please check connection.</div>';
+    return;
+  }
+
+  products = (data || []).map((row) => {
     const local = localProducts.find(
-      p => p.name.toLowerCase() === row.name.toLowerCase()
+      (p) => p.name.toLowerCase() === row.name.toLowerCase()
     );
+
+    const emojiMap = {
+      "Drumstick": "🌿",
+      "Pointed Gourd (Parwal)": "🥒",
+      "Round Gourd (Tinda)": "🥒"
+    };
 
     return {
       ...(local || {}),
       id: row.id,
       name: row.name,
-      category: row.category || local?.category || "Daily",
-      desc: row.description || local?.desc || "",
+      emoji: local?.emoji || emojiMap[row.name] || "🥬",
+      category: local?.category || "Daily",
+      desc: row.description || local?.desc || "Fresh vegetable",
       price: row.price_per_kg,
-      available: row.is_available
+      available: row.is_available === true,
+      peel: local?.peel ?? false,
+      cuts: local?.cuts || ["Whole", "Peeled", "Chopped", "Sliced", "Diced"]
     };
   });
 
