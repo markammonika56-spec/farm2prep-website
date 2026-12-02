@@ -13,7 +13,7 @@
 --gold:#e7a94b;--dark:#26352b;--muted:#718074;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -22,6 +22,7 @@ header{position:sticky;top:0;z-index:20;background:white;display:flex;justify-co
 .logo span{color:var(--gold)}
 nav{display:flex;gap:17px;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--dark);font-size:14px}
+nav a:hover{color:var(--green);font-weight:bold}
 .btn{border:0;border-radius:8px;padding:12px 18px;background:var(--green);color:white;font-weight:bold}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .hero{padding:75px 7%;background:#eaf3e9;display:flex;align-items:center;justify-content:space-between;gap:30px}
@@ -41,7 +42,7 @@ section{padding:55px 7%}
 .filter{border:1px solid #cbd8ca;background:white;color:var(--green);border-radius:30px;padding:9px 15px;font-size:13px}
 .filter.active{background:var(--green);color:white}
 .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.product{background:white;border:1px solid #edf0e9;border-radius:14px;padding:17px;box-shadow:0 3px 14px #00000008}
+.product{background:white;border:1px solid #edf0e9;border-radius:14px;padding:17px;box-shadow:0 3px 14px #00000008;min-width:0}
 .product-icon{background:#edf5e9;border-radius:12px;padding:17px;text-align:center;font-size:52px}
 .product h3{color:var(--green);margin:10px 0 3px}
 .product p{font-size:13px;color:var(--muted)}
@@ -51,7 +52,7 @@ section{padding:55px 7%}
 .product .btn{width:100%;margin-top:12px}
 .stock{font-size:12px;color:#25834d;margin-top:5px}
 .out-stock{color:#b33}
-.empty{text-align:center;grid-column:1/-1;padding:25px;color:var(--muted)}
+.empty{text-align:center;grid-column:1/-1;padding:25px;color:var(--muted);background:white;border-radius:10px}
 .why{background:#eaf3e9}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .feature{background:white;border-radius:12px;padding:24px;text-align:center}
@@ -132,18 +133,20 @@ Prices shown are subject to final confirmation. Product availability may vary by
 </div>
 
 <div class="search-area">
-<input id="search" type="search" placeholder="🔍 Search vegetables..." oninput="renderProducts()">
+<input id="search" type="search" placeholder="🔍 Search vegetables...">
 </div>
 
 <div class="filters" id="filters">
-<button class="filter active" data-category="All">All</button>
-<button class="filter" data-category="Daily">Daily Vegetables</button>
-<button class="filter" data-category="Greens">Leafy Greens</button>
-<button class="filter" data-category="Seasonal">Seasonal</button>
-<button class="filter" data-category="Essentials">Kitchen Essentials</button>
+<button type="button" class="filter active" data-category="All">All</button>
+<button type="button" class="filter" data-category="Daily">Daily Vegetables</button>
+<button type="button" class="filter" data-category="Greens">Leafy Greens</button>
+<button type="button" class="filter" data-category="Seasonal">Seasonal</button>
+<button type="button" class="filter" data-category="Essentials">Kitchen Essentials</button>
 </div>
 
-<div class="products" id="product-list"></div>
+<div class="products" id="product-list">
+<div class="empty">Loading vegetables...</div>
+</div>
 </section>
 
 <section class="why">
@@ -262,21 +265,25 @@ Prices shown are subject to final confirmation. Product availability may vary by
 <p>© 2026 Farm2Prep. All rights reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 // ==========================================
-// FARM2PREP BUSINESS SETTINGS
-// EDIT THESE VALUES AFTER FINALISING RATES.
-// All prices are in INR per kilogram.
-// null = rate not configured yet.
+// FARM2PREP SETTINGS
 // ==========================================
 
-// Enter the dedicated business WhatsApp number.
-// Format: 91 followed by 10 digits.
-const BUSINESS_WHATSAPP = "+917805031994";
+const BUSINESS_WHATSAPP = "917805031994";
 
-// Vegetable prices per kg.
-// Replace null with actual price numbers.
-let products = [
+const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32";
+
+// ==========================================
+// LOCAL PRODUCT DETAILS
+// These details control emoji, category,
+// peeling options and cutting options.
+// ==========================================
+
+const localProducts = [
 {id:1,name:"Onion",emoji:"🧅",category:"Daily",desc:"Fresh onions",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Sliced","Diced"]},
 {id:2,name:"Potato",emoji:"🥔",category:"Daily",desc:"Fresh potatoes",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Sliced","Diced","Grated"]},
 {id:3,name:"Tomato",emoji:"🍅",category:"Daily",desc:"Fresh tomatoes",price:null,available:true,peel:false,cuts:["Whole","Chopped","Sliced","Diced"]},
@@ -303,11 +310,17 @@ let products = [
 {id:24,name:"Garlic",emoji:"🧄",category:"Essentials",desc:"Fresh garlic cloves",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Grated"]},
 {id:25,name:"Lemon",emoji:"🍋",category:"Essentials",desc:"Fresh lemons",price:null,available:true,peel:false,cuts:["Whole","Sliced"]},
 {id:26,name:"Spring Onion",emoji:"🌱",category:"Greens",desc:"Fresh spring onion",price:null,available:true,peel:false,cuts:["Whole","Chopped","Sliced"]},
-{id:27,name:"Sweet Corn",emoji:"🌽",category:"Seasonal",desc:"Fresh sweet corn",price:null,available:true,peel:false,cuts:["Whole"]}
+{id:27,name:"Sweet Corn",emoji:"🌽",category:"Seasonal",desc:"Fresh sweet corn",price:null,available:true,peel:false,cuts:["Whole"]},
+{id:28,name:"Drumstick",emoji:"🌿",category:"Daily",desc:"Fresh drumsticks",price:null,available:true,peel:false,cuts:["Whole","Chopped"]},
+{id:29,name:"Pointed Gourd (Parwal)",emoji:"🥒",category:"Daily",desc:"Fresh pointed gourd",price:null,available:true,peel:true,cuts:["Whole","Peeled","Sliced","Chopped"]},
+{id:30,name:"Round Gourd (Tinda)",emoji:"🥒",category:"Daily",desc:"Fresh round gourd",price:null,available:true,peel:true,cuts:["Whole","Peeled","Chopped","Diced"]}
 ];
 
-// Cutting charge per kg for each style.
-// Enter 0 if a style has no extra charge.
+// ==========================================
+// CHARGES
+// null means price needs confirmation.
+// ==========================================
+
 const cuttingCharges = {
 "Whole":null,
 "Peeled":null,
@@ -318,24 +331,41 @@ const cuttingCharges = {
 "Small Florets":null
 };
 
-// Extra peeling charge per kg.
-// Enter 0 if peeling has no separate charge.
 const peelingChargePerKg = null;
-
-// Flat delivery charge per order.
-// Enter 0 if delivery is free.
 const deliveryCharge = null;
 
 // ==========================================
-// WEBSITE FUNCTIONS
+// WEBSITE STATE
 // ==========================================
 
+let products = localProducts.map(p => ({...p,cuts:[...p.cuts]}));
 let cart = [];
 let activeCategory = "All";
 
 function money(value){
 return "₹" + Number(value).toFixed(2);
 }
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+function normalizeName(name){
+return String(name || "")
+.toLowerCase()
+.replace(/\(.*?\)/g,"")
+.replace(/[^a-z0-9]/g,"");
+}
+
+// ==========================================
+// PRODUCT DISPLAY
+// ==========================================
 
 function renderProducts(){
 const search = document.getElementById("search").value.toLowerCase().trim();
@@ -353,15 +383,18 @@ return;
 
 list.innerHTML=filtered.map(p=>`
 <article class="product">
-<div class="product-icon">${p.emoji}</div>
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
+<div class="product-icon">${escapeHTML(p.emoji)}</div>
+<h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(p.desc)}</p>
+
 <p class="${p.available?'stock':'out-stock'}">
 ${p.available?'Available on enquiry':'Currently unavailable'}
 </p>
 
 <div class="price">
-${p.price===null?'Price: To be confirmed':money(p.price)+' / kg'}
+${p.price===null || p.price===undefined
+?'Price: To be confirmed'
+:money(p.price)+' / kg'}
 </div>
 
 <label>Quantity</label>
@@ -371,6 +404,7 @@ ${p.price===null?'Price: To be confirmed':money(p.price)+' / kg'}
 <option value="1000">1 kg</option>
 <option value="custom">Custom quantity</option>
 </select>
+
 <input id="custom-${p.id}" type="number" min="100" max="10000" step="50"
 placeholder="Enter grams (100–10000)" style="display:none">
 
@@ -387,7 +421,7 @@ ${p.peel?`
 
 <label>Cutting Style</label>
 <select id="cut-${p.id}">
-${p.cuts.map(c=>`<option value="${c}">${c}</option>`).join("")}
+${p.cuts.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}
 </select>
 
 <button class="btn" ${!p.available?'disabled':''} onclick="addToCart(${p.id})">
@@ -396,6 +430,8 @@ Add to Cart +
 </article>
 `).join("");
 }
+
+document.getElementById("search").addEventListener("input",renderProducts);
 
 function toggleCustomQty(id){
 const selected=document.getElementById("qty-"+id).value;
@@ -406,16 +442,25 @@ selected==="custom"?"block":"none";
 document.getElementById("filters").addEventListener("click",function(e){
 const btn=e.target.closest("button[data-category]");
 if(!btn)return;
+
 activeCategory=btn.dataset.category;
+
 document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
+
 renderProducts();
 });
 
+// ==========================================
+// CART FUNCTIONS
+// ==========================================
+
 function getSelectedGrams(id){
 const selected=document.getElementById("qty-"+id).value;
+
 if(selected==="custom"){
 const grams=Number(document.getElementById("custom-"+id).value);
+
 if(!Number.isFinite(grams)||grams<100||grams>10000){
 alert("Please enter a custom quantity between 100 and 10000 grams.");
 return null;
@@ -462,15 +507,14 @@ cart.splice(index,1);
 updateCart();
 }
 
-// Calculate each cart item's charges.
-// All prices are calculated per kilogram.
 function getItemBreakdown(item){
 const kg=item.grams/1000;
 
-if(item.price===null)return null;
-if(cuttingCharges[item.cut]===null)return null;
+if(item.price===null || item.price===undefined)return null;
+if(cuttingCharges[item.cut]===null || cuttingCharges[item.cut]===undefined)return null;
 
 let peeling=0;
+
 if(item.preparation==="Peeled"){
 if(peelingChargePerKg===null)return null;
 peeling=peelingChargePerKg*kg;
@@ -511,9 +555,7 @@ vegetable+cutting+peeling+deliveryCharge:null
 }
 
 function updateCart(){
-document.getElementById("cart-count").textContent=
-cart.length?cart.reduce((sum,p)=>sum+p.grams,0)>0?
-cart.length:0:0;
+document.getElementById("cart-count").textContent=cart.length;
 
 const container=document.getElementById("cart-items");
 
@@ -533,9 +575,9 @@ money(result.vegetable+result.cutting+result.peeling):
 return`
 <div class="cart-item">
 <div>
-<strong>${p.emoji} ${p.name}</strong>
+<strong>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</strong>
 <small>Quantity: ${p.grams} grams (${(p.grams/1000).toFixed(2)} kg)</small>
-<small>${p.preparation} · ${p.cut}</small>
+<small>${escapeHTML(p.preparation)} · ${escapeHTML(p.cut)}</small>
 <small>Item amount: ${itemPrice}</small>
 </div>
 <div class="qty-controls">
@@ -566,8 +608,7 @@ document.getElementById("cart-section").scrollIntoView({behavior:"smooth"});
 }
 
 // ==========================================
-// WHATSAPP ORDER CONFIRMATION
-// Website does not directly collect payments.
+// WHATSAPP ORDER
 // ==========================================
 
 document.getElementById("order-form").addEventListener("submit",function(e){
@@ -632,7 +673,7 @@ Special Instructions: ${notes||"None"}
 Please confirm final availability, prices, delivery charges and payment instructions before accepting my order.`;
 
 if(!/^91[0-9]{10}$/.test(BUSINESS_WHATSAPP)){
-alert("WhatsApp setup is pending. Add the dedicated Farm2Prep WhatsApp number in website settings first.");
+alert("Please check the Farm2Prep WhatsApp number in website settings.");
 return;
 }
 
@@ -640,83 +681,79 @@ const url="https://wa.me/"+BUSINESS_WHATSAPP+"?text="+encodeURIComponent(message
 window.open(url,"_blank");
 });
 
-renderProducts();
-updateCart();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+// ==========================================
+// SUPABASE PRODUCT LOADING
+// ==========================================
 
-<script>
-const SUPABASE_URL = "https://ddytyxhfnrolcodusdmz.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32";
+async function loadProductsFromSupabase(){
+const list=document.getElementById("product-list");
+list.innerHTML='<div class="empty">Loading vegetables...</div>';
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-console.log("Farm2Prep Supabase connected!");
-  </script>
-  <script>
-const localProducts = products;
-
-async function loadProductsFromSupabase() {
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id,name,category,price_per_kg,is_available,description,sort_order")
-    .order("sort_order", { ascending: true });
-
-  if (error) {
-    console.error("Product loading error:", error);
-    return;
-  }
-
-  products = data.map(row => {
-    const localProducts = products.slice();
-
-async function loadProductsFromSupabase() {
-  const list = document.getElementById("product-list");
-  list.innerHTML = '<div class="empty">Loading vegetables...</div>';
-
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id,name,category,price_per_kg,is_available,description,sort_order")
-    .order("sort_order", { ascending: true });
-
-  if (error) {
-    console.error("Product loading error:", error);
-    list.innerHTML = '<div class="empty">Could not load vegetables. Please check connection.</div>';
-    return;
-  }
-
-  products = (data || []).map((row) => {
-    const local = localProducts.find(
-      (p) => p.name.toLowerCase() === row.name.toLowerCase()
-    );
-
-    const emojiMap = {
-      "Drumstick": "🌿",
-      "Pointed Gourd (Parwal)": "🥒",
-      "Round Gourd (Tinda)": "🥒"
-    };
-
-    return {
-      ...(local || {}),
-      id: row.id,
-      name: row.name,
-      emoji: local?.emoji || emojiMap[row.name] || "🥬",
-      category: local?.category || "Daily",
-      desc: row.description || local?.desc || "Fresh vegetable",
-      price: row.price_per_kg,
-      available: row.is_available === true,
-      peel: local?.peel ?? false,
-      cuts: local?.cuts || ["Whole", "Peeled", "Chopped", "Sliced", "Diced"]
-    };
-  });
-
-  renderProducts();
+try{
+if(!window.supabase){
+throw new Error("Supabase library could not load.");
 }
 
+const supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+const {data,error}=await supabaseClient
+.from("products")
+.select("id,name,category,price_per_kg,is_available,description,sort_order")
+.order("sort_order",{ascending:true});
+
+if(error)throw error;
+
+if(!data || data.length===0){
+throw new Error("No products found in the Supabase products table.");
+}
+
+products=data.map((row,index)=>{
+const local=localProducts.find(
+p=>normalizeName(p.name)===normalizeName(row.name)
+);
+
+return{
+id:local?local.id:1000+index,
+name:row.name,
+emoji:local?.emoji||"🥬",
+category:local?.category||"Daily",
+desc:row.description||local?.desc||"Fresh vegetable",
+price:row.price_per_kg,
+available:row.is_available===true,
+peel:local?.peel??false,
+cuts:local?.cuts||["Whole","Peeled","Chopped","Sliced","Diced"]
+};
+});
+
+renderProducts();
+console.log("Farm2Prep products loaded:",products.length);
+
+}catch(error){
+console.error("Supabase product loading error:",error);
+
+// Show all 30 local products if database cannot load.
+products=localProducts.map(p=>({...p,cuts:[...p.cuts]}));
+renderProducts();
+
+const errorBox=document.createElement("div");
+errorBox.className="empty";
+errorBox.textContent=
+"Showing local vegetable list. Database connection issue: "+error.message;
+list.prepend(errorBox);
+}
+}
+
+// ==========================================
+// START WEBSITE
+// ==========================================
+
+renderProducts();
+updateCart();
 loadProductsFromSupabase();
-  </script>
+
+</script>
 </body>
 </html>
