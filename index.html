@@ -646,6 +646,12 @@ function changeSlide(index){
     dot.classList.toggle("active",i===index);
   });
 }
+  let currentSlide = 0;
+
+setInterval(() => {
+  currentSlide = (currentSlide + 1) % slides.length;
+  changeSlide(currentSlide);
+}, 4000);
 
 // ==========================================
 // SAFE TEXT DISPLAY
@@ -1071,39 +1077,7 @@ Please confirm final availability, prices, delivery charges and payment instruct
 renderProducts();
 updateCart();
 loadProductsFromSupabase();
-/* FARM2PREP BOTTOM NAVIGATION */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 99999;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: #ffffff;
-  padding: 12px 5px;
-  box-shadow: 0 -3px 15px rgba(0,0,0,0.12);
-}
 
-.bottom-nav button {
-  border: none;
-  background: transparent;
-  color: #174b35;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-body {
-  padding-bottom: 75px;
-}
 </script>
- <nav class="bottom-nav">
-  <button onclick="showPage('home')">🏠<br>Home</button>
-  <button onclick="showPage('products')">🥦<br>Products</button>
-  <button onclick="showPage('cart')">🛒<br>Cart</button>
-  <button onclick="showPage('bulk')">📦<br>Bulk</button>
-  <button onclick="showPage('contact')">📞<br>Contact</button>
- </nav> 
 </body>
 </html>
