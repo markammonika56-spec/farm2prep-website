@@ -600,7 +600,7 @@ async function loadProducts(){
   }
 
   if(!SUPABASE_URL.startsWith("https://") ||
-     SUPABASE_URL.includes("https://ddytyxhfnrolcodusdmz.supabase.co") ||
+     SUPABASE_URL.includes("https://ddytyxhfnrolcodusdmz.supabase.co/rest/v1/") ||
      !SUPABASE_PUBLISHABLE_KEY ||
      SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_mcruZGxpik3fke-J2s0rAA_6lClVi32")){
     grid.innerHTML='<div class="empty">Supabase setup is incomplete. Add your project URL and publishable key in the code.</div>';
