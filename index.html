@@ -240,90 +240,104 @@ footer p{font-size:13px;margin-top:5px}
 
 <main>
 
+
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="tag">FRESH • CLEAN • READY TO COOK</div>
-      <h1 id="slide-title">Fresh Vegetables.<br>Less Preparation.</h1>
-      <p id="slide-description">
-        Save kitchen preparation time with fresh, cleaned and customized vegetables.
+  <section class="home-hero">
+    <div class="home-intro">
+      <span class="home-tag">FARM2PREP · FRESH CONVENIENCE</span>
+      <h1>Less Preparation.<br><span>More Convenience.</span></h1>
+      <p>
+        Fresh vegetables, cleaned and prepared according
+        to your kitchen needs.
       </p>
-      <button class="btn" onclick="showPage('products')">Explore Vegetables →</button>
-      <div class="slide-dots" id="slide-dots">
-        <button class="slide-dot active" onclick="changeSlide(0)"></button>
-        <button class="slide-dot" onclick="changeSlide(1)"></button>
-        <button class="slide-dot" onclick="changeSlide(2)"></button>
-      </div>
+      <button class="home-btn" onclick="showPage('products')">
+        Explore Our Products →
+      </button>
     </div>
-    <div class="hero-art" id="slide-emoji">🥬🥕</div>
+
+    <div class="service-slider">
+
+      <div class="service-slide active">
+        <div class="service-visual">🧼 🥬</div>
+        <span class="service-number">01 / OUR SERVICES</span>
+        <h2>Washed & Cleaned</h2>
+        <p>Fresh vegetables, washed and cleaned for convenient cooking.</p>
+      </div>
+
+      <div class="service-slide">
+        <div class="service-visual">🥔 ✨</div>
+        <span class="service-number">02 / OUR SERVICES</span>
+        <h2>Peeled Vegetables</h2>
+        <p>Choose peeled or unpeeled vegetables wherever available.</p>
+      </div>
+
+      <div class="service-slide">
+        <div class="service-visual">🥕 🔪</div>
+        <span class="service-number">03 / OUR SERVICES</span>
+        <h2>Customized Cutting</h2>
+        <p>Choose chopped, sliced, diced, grated and other cutting styles.</p>
+      </div>
+
+      <div class="service-controls">
+        <button onclick="changeHomeSlide(-1)" aria-label="Previous slide">←</button>
+        <div class="service-dots">
+          <button class="active" onclick="showHomeSlide(0)"></button>
+          <button onclick="showHomeSlide(1)"></button>
+          <button onclick="showHomeSlide(2)"></button>
+        </div>
+        <button onclick="changeHomeSlide(1)" aria-label="Next slide">→</button>
+      </div>
+
+    </div>
   </section>
 
-  <section class="section">
-    <div class="heading">
-      <h2>Convenience for Every Kitchen</h2>
-      <p>Choose how you want your vegetables prepared.</p>
+  <section class="home-section">
+    <div class="home-section-heading">
+      <span>WHY FARM2PREP</span>
+      <h2>A Little More Convenience<br>For Every Kitchen.</h2>
+      <p>We make everyday vegetable preparation simpler.</p>
     </div>
-    <div class="services">
-      <div class="service-card">
-        <div class="emoji">🧼</div>
-        <h3>Washed & Cleaned</h3>
-        <p>Vegetables prepared for convenient kitchen use.</p>
-      </div>
-      <div class="service-card">
-        <div class="emoji">🥔</div>
-        <h3>Peeled Vegetables</h3>
-        <p>Choose peeled or unpeeled options wherever available.</p>
-      </div>
-      <div class="service-card">
-        <div class="emoji">🔪</div>
-        <h3>Customized Cutting</h3>
-        <p>Choose chopped, sliced, diced, grated and other styles.</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="section soft">
-    <div class="heading">
-      <h2>Why Farm2Prep?</h2>
-      <p>More convenience, less kitchen preparation.</p>
-    </div>
-    <div class="services">
-      <div class="service-card">
-        <div class="emoji">🥦</div>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div>🌱</div>
         <h3>Fresh Selection</h3>
         <p>Vegetables selected for everyday cooking.</p>
       </div>
-      <div class="service-card">
-        <div class="emoji">🛒</div>
+
+      <div class="benefit-card">
+        <div>🛒</div>
         <h3>Easy Ordering</h3>
-        <p>Select your vegetables and send an order enquiry.</p>
+        <p>Choose products and send your order enquiry.</p>
       </div>
-      <div class="service-card">
-        <div class="emoji">⏰</div>
+
+      <div class="benefit-card">
+        <div>⏰</div>
         <h3>Save Your Time</h3>
-        <p>Less preparation, more convenience.</p>
+        <p>Spend less time preparing vegetables.</p>
       </div>
     </div>
   </section>
 
-  <section class="section audience">
-    <div class="heading">
-      <h2>Who We Serve</h2>
-      <p>Vegetable preparation for homes and businesses.</p>
+  <section class="home-how">
+    <span>HOW IT WORKS</span>
+    <h2>Freshness Made Simple.</h2>
+
+    <div class="how-grid">
+      <div><b>01</b><h3>Choose</h3><p>Select your vegetables.</p></div>
+      <div><b>02</b><h3>Customize</h3><p>Choose quantity and preparation.</p></div>
+      <div><b>03</b><h3>Enquire</h3><p>Send your order through WhatsApp.</p></div>
     </div>
-    <div class="audience-list">
-      <span>🏠 Homes</span>
-      <span>👩‍💼 Working Professionals</span>
-      <span>🎓 PG Students</span>
-      <span>🍱 Tiffin Services</span>
-      <span>🍽️ Mess & Hostels</span>
-      <span>🎉 Catering</span>
-      <span>🍴 Restaurants</span>
-    </div>
+
+    <button class="home-btn" onclick="showPage('products')">
+      Start Exploring →
+    </button>
   </section>
+
 </div>
+
 
 <!-- PRODUCTS PAGE -->
 <div class="page" id="page-products">
@@ -620,23 +634,39 @@ document.querySelectorAll("nav button[data-page]").forEach(btn=>{
 // HOME SLIDES
 // ==========================================
 
-const slides=[
-  {
-    title:"Fresh Vegetables.<br>Less Preparation.",
-    description:"Save kitchen preparation time with fresh, cleaned and customized vegetables.",
-    emoji:"🥬🥕"
-  },
-  {
-    title:"Your Vegetables.<br>Your Preparation.",
-    description:"Choose your preferred quantity, peeling option and cutting style.",
-    emoji:"🥔🔪"
-  },
-  {
-    title:"Convenience for<br>Every Kitchen.",
-    description:"Home orders, bulk requirements and custom vegetable combinations.",
-    emoji:"🛒🌱"
-  }
-];
+let homeSlideIndex = 0;
+let homeSlideTimer;
+
+function showHomeSlide(index){
+  const slides = document.querySelectorAll(".service-slide");
+  const dots = document.querySelectorAll(".service-dots button");
+
+  if(!slides.length) return;
+
+  homeSlideIndex = (index + slides.length) % slides.length;
+
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle("active",i===homeSlideIndex);
+  });
+
+  dots.forEach((dot,i)=>{
+    dot.classList.toggle("active",i===homeSlideIndex);
+  });
+}
+
+function changeHomeSlide(direction){
+  showHomeSlide(homeSlideIndex + direction);
+  startHomeSlider();
+}
+
+function startHomeSlider(){
+  clearInterval(homeSlideTimer);
+  homeSlideTimer = setInterval(()=>{
+    showHomeSlide(homeSlideIndex + 1);
+  },4000);
+}
+
+startHomeSlider();
 
 function changeSlide(index){
   const slide=slides[index];
@@ -1101,6 +1131,184 @@ loadProductsFromSupabase();
   object-fit:cover;
   display:block;
   }
+  
+/* FARM2PREP HOME PAGE */
+
+.home-hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+  padding:55px 7%;
+  background:linear-gradient(135deg,#f5f7ed,#e8efdf);
+  border-radius:22px;
+  margin:20px 0 35px;
+}
+
+.home-tag,.service-number,
+.home-section-heading>span,.home-how>span{
+  color:#64804d;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.home-intro h1{
+  color:#263c29;
+  font-size:clamp(34px,5vw,55px);
+  line-height:1.12;
+  margin:18px 0;
+}
+
+.home-intro h1 span{color:#78945c}
+
+.home-intro p{
+  color:#667263;
+  line-height:1.8;
+  max-width:420px;
+}
+
+.home-btn{
+  background:#344e36;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:14px 23px;
+  margin-top:18px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.service-slider{
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  min-height:320px;
+  box-shadow:0 12px 35px #263c2912;
+}
+
+.service-slide{display:none}
+.service-slide.active{display:block}
+
+.service-visual{
+  background:#f4f6ed;
+  border-radius:18px;
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  margin-bottom:22px;
+}
+
+.service-slide h2{
+  color:#304934;
+  font-size:26px;
+  margin:12px 0;
+}
+
+.service-slide p{
+  color:#758071;
+  line-height:1.7;
+}
+
+.service-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+.service-controls>button{
+  border:1px solid #dce4d5;
+  background:#f5f7f1;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  color:#344e36;
+  font-size:18px;
+}
+
+.service-dots{display:flex;gap:8px}
+
+.service-dots button{
+  width:9px;
+  height:9px;
+  border:0;
+  border-radius:20px;
+  background:#cbd5c4;
+  padding:0;
+}
+
+.service-dots button.active{
+  background:#486746;
+  width:23px;
+}
+
+.home-section,.home-how{
+  padding:45px 5%;
+  text-align:center;
+}
+
+.home-section-heading h2,.home-how h2{
+  color:#304934;
+  font-size:30px;
+  line-height:1.3;
+}
+
+.home-section-heading p{color:#778173}
+
+.benefit-grid,.how-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:28px;
+}
+
+.benefit-card{
+  background:#f7f8f3;
+  padding:25px 16px;
+  border-radius:17px;
+}
+
+.benefit-card>div{font-size:34px}
+.benefit-card h3,.how-grid h3{color:#344e36}
+.benefit-card p,.how-grid p{
+  color:#778173;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.home-how{
+  background:#f5f7f1;
+  border-radius:22px;
+  margin:20px 0 35px;
+}
+
+.how-grid>div{
+  background:white;
+  padding:22px 12px;
+  border-radius:15px;
+}
+
+.how-grid b{
+  color:#78945c;
+  font-size:25px;
+}
+
+@media(max-width:650px){
+  .home-hero{
+    grid-template-columns:1fr;
+    padding:30px 20px;
+    gap:25px;
+  }
+
+  .service-slider{min-height:310px;padding:20px}
+  .home-section,.home-how{padding:35px 15px}
+  .benefit-grid,.how-grid{grid-template-columns:1fr}
+  .home-section-heading h2,.home-how h2{font-size:25px}
+}
+
 </script>
 </body>
 </html>
